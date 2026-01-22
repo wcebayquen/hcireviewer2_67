@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Don Norman Principles Quiz (80 pts)</title>
+  <style>
+    :root{
+      --bg:#070a14;
+      --bg2:#0b1226;
+      --card:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.12);
+      --text:#edf3ff;
+      --muted:#b7c6ee;
+      --good:#43e2a7;
+      --bad:#ff6678;
+      --accent:#7aa2ff;
+      --accent2:#a78bfa;
+      --gold:#ffd166;
+      --shadow:0 18px 60px rgba(0,0,0,.55);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(122,162,255,.24), transparent 60%),
+        radial-gradient(900px 500px at 85% 18%, rgba(167,139,250,.22), transparent 58%),
+        radial-gradient(900px 500px at 50% 90%, rgba(67,226,167,.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height:100svh;
+      padding:18px 14px 48px;
+    }
+    .wrap{max-width:920px;margin:0 auto}
+    header{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      margin-bottom:12px;
+    }
+    h1{margin:0;font-size:18px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:13px;line-height:1.35;margin-top:6px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      backdrop-filter: blur(8px);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .pill b{color:var(--text)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:12px;
+    }
+    @media (max-width:860px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .inner{padding:14px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    label{color:var(--muted);font-size:13px}
+    select{
+      width:auto;
+      min-width:110px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+    }
+    button{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    button:active{transform:scale(.99)}
+    button.primary{
+      background:linear-gradient(90deg, rgba(122,162,255,.55), rgba(167,139,250,.55));
+      border-color:rgba(255,255,255,.18);
+    }
+    button.danger{
+      background:rgba(255,102,120,.12);
+      border-color:rgba(255,102,120,.22);
+    }
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 12px;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,.22);
+    }
+    .progressWrap{
+      flex:1;height:10px;border-radius:999px;overflow:hidden;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .progressBar{
+      height:100%; width:0%;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      transition:width .35s ease;
+    }
+    .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;white-space:nowrap}
+    .meta b{color:var(--text)}
+    .stage{padding:14px; min-height:360px}
+    .panel{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(10,16,34,.78), rgba(8,12,26,.78));
+      padding:14px;
+      box-shadow:0 12px 35px rgba(0,0,0,.35);
+      animation:enter .22s ease both;
+    }
+    @keyframes enter{
+      from{opacity:0; transform:translateY(10px) scale(.99)}
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+    .qHead{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .qNum{font-size:12px;color:var(--muted)}
+    .tag{
+      font-size:11px;
+      padding:6px 8px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+    .qText{font-size:16px;line-height:1.35;margin:10px 0 12px}
+    .opts{display:flex;flex-direction:column;gap:10px}
+    .optBtn{
+      width:100%;
+      text-align:left;
+      padding:14px 14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .optBtn.selected{
+      border-color:rgba(122,162,255,.55);
+      box-shadow:0 0 0 3px rgba(122,162,255,.16) inset;
+    }
+    .optBtn.correct{border-color:rgba(67,226,167,.70); background:rgba(67,226,167,.10)}
+    .optBtn.wrong{border-color:rgba(255,102,120,.70); background:rgba(255,102,120,.10)}
+    details{
+      margin-top:12px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:14px;
+      padding:10px 12px;
+      background:rgba(255,255,255,.03);
+    }
+    details summary{
+      cursor:pointer;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .answerBox{margin-top:10px;font-size:13px;line-height:1.45}
+    .answerBox b{color:var(--gold)}
+    .explain{color:var(--muted); margin-top:6px}
+    .group{display:flex;flex-direction:column;gap:12px}
+    .gItem{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:12px;
+    }
+    .gPrompt{font-size:14px;margin-bottom:8px}
+    .gSelect{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    .mark{margin-top:8px;font-size:13px}
+    .mark.good{color:var(--good)}
+    .mark.bad{color:var(--bad)}
+    .scoreBig{font-size:26px;margin:10px 0 6px}
+    .scoreSub{color:var(--muted);font-size:13px;line-height:1.35}
+    .pulseMsg{
+      color:var(--bad);
+      font-size:12px;
+      opacity:0;
+      transform:translateY(-2px);
+      transition:all .18s ease;
+      margin:6px 0 0;
+      min-height:16px;
+    }
+    /* confetti */
+    .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:9999}
+    .piece{
+      position:absolute; width:10px; height:18px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      opacity:.88; border-radius:3px;
+      animation: fall 950ms linear forwards;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110svh) rotate(540deg); opacity:0 }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Don Norman Principles Quiz (80 pts)</h1>
+        <div class="sub">Only Don Norman content: affordance, signifiers, feedback, mapping (natural vs arbitrary), constraints (physical/logical/cultural/semantic), error prevention, knowledge in the world vs head, plus who he is + focus.</div>
+      </div>
+      <div class="pill"><span>Status:</span> <b id="pillMeta">Not started</b></div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="inner">
+          <div style="font-weight:700;margin-bottom:6px;">Start</div>
+          <div class="row">
+            <label for="targetPts">Points to answer</label>
+            <select id="targetPts">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="40">40</option>
+              <option value="60">60</option>
+              <option value="80" selected>80</option>
+            </select>
+
+            <label for="instant">Show correctness after each answer</label>
+            <select id="instant">
+              <option value="yes" selected>Yes</option>
+              <option value="no">No (manual reveal)</option>
+            </select>
+
+            <button class="primary" id="startBtn">Start</button>
+            <button class="danger" id="resetBtn">Reset</button>
+          </div>
+          <div class="sub" style="margin-top:10px;">You can always open “Answer key for this item” to see the correct answer.</div>
+        </div>
+
+        <div class="topbar">
+          <div class="progressWrap"><div class="progressBar" id="progressBar"></div></div>
+          <div class="meta">
+            <span><b id="donePts">0</b>/<b id="totalPts">0</b> pts</span>
+            <span>•</span>
+            <span>Score: <b id="liveScore">0</b></span>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="panel">
+            <div class="qText">Press <b>Start</b>. Questions + choices randomise every attempt.</div>
+            <div class="sub">Mobile tip: rotate to landscape if you want more space.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="inner">
+          <div style="font-weight:700;margin-bottom:6px;">Controls</div>
+          <div class="sub">Back/Next works. Your answers stay saved. Big buttons for thumbs.</div>
+          <div class="row" style="margin-top:10px;">
+            <button id="backBtn">Back</button>
+            <button id="nextBtn" class="primary">Next</button>
+            <button id="jumpBtn">Jump to…</button>
+          </div>
+          <div class="sub" style="margin-top:10px;">“Jump to…” is useful when reviewing wrong items.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+<script>
+/* Content source: user handout “Don Norman’s Design Principles (quiz friday)”. */
+/* Build 80-point quiz using ONLY these topics:
+   - Who is Don Norman (cognitive scientist, pioneer of UCD, author of The Design of Everyday Things)
+   - Focus: reduce errors, guide users naturally, blame design not users
+   - Principles: affordance, signifiers, feedback, mapping (natural vs arbitrary), constraints (physical/logical/cultural/semantic),
+     error prevention (confirmation step, smart defaults, real-time validation), knowledge in the world (recognition),
+     knowledge in the head (recall)
+*/
+
+function mcq(prompt, options, answer, explain){
+  return { type:"mcq", prompt, options, answer, explain, tag:"MCQ", pts:1 };
+}
+function dd(prompt, options, answer, explain){
+  return { prompt, options, answer, explain };
+}
+function group(title, items){
+  return { type:"group", title, items, tag:"Dropdown Group", pts: items.length };
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[s]));
+}
+
+/* ---------- BANK (Don Norman only) ---------- */
+const BANK = [
+  // Who is Don Norman + focus
+  mcq("Don Norman is a:", ["Cognitive Scientist","UI Colour Theorist","Hardware Technician","Database Administrator"], "Cognitive Scientist",
+      "He studies thought processes, learning, and mental organisation."),
+  mcq("Don Norman is a pioneer of:", ["User-Centered Design","Search Engine Optimisation","Computer Networking","Cryptography"], "User-Centered Design",
+      "UCD puts users’ needs, goals, and feedback at the core."),
+  mcq("Don Norman wrote:", ["The Design of Everyday Things","The Art of Computer Programming","Clean Code","Design Patterns"], "The Design of Everyday Things",
+      "The handout lists him as the author of this book."),
+  mcq("Norman’s focus includes:", ["Design should reduce errors","Design should confuse users","Design should hide feedback","Design should rely on memory"], "Design should reduce errors",
+      "He emphasises reducing errors through design."),
+  mcq("Norman’s focus includes:", ["Systems should guide users naturally","Systems should be random","Systems should be silent","Systems should remove signifiers"], "Systems should guide users naturally",
+      "Good systems guide users without forcing heavy thinking."),
+  mcq("Norman’s famous idea:", ["Blame the design, not the users","Blame users, not design","Ignore errors, they’re random","Only coding matters"], "Blame the design, not the users",
+      "He argues many mistakes come from poor design."),
+
+  // Affordance
+  mcq("Affordance is best described as:", ["What actions are possible","A visual clue that signals action","System response after action","A type of cultural rule"], "What actions are possible",
+      "Affordance = possibility of action."),
+  mcq("Affordance means users should:", ["see how to use something","memorise hidden gestures","guess what buttons do","rely on recall"], "see how to use something",
+      "The handout says users should see how to use it."),
+  mcq("Which is an affordance-style statement?", ["‘This can be dragged’ (possible action)","‘The system beeped’","‘The label points here’","‘USB fits one way’"], "‘This can be dragged’ (possible action)",
+      "Affordance is about possible actions."),
+  mcq("Affordance is most closely linked to:", ["possibility","colour coding","sound output","arbitrary mapping"], "possibility",
+      "The handout literally labels it as possibility."),
+
+  // Signifiers
+  mcq("Signifiers are:", ["Visual clues that signal action","Limits actions to prevent errors","System response after action","User memory only"], "Visual clues that signal action",
+      "Labels, arrows, icons are examples."),
+  mcq("Which is a signifier?", ["A label on a button","A confirmation step","A natural mapping layout","A smart default"], "A label on a button",
+      "Labels are explicitly listed."),
+  mcq("Signifiers commonly include:", ["labels, arrows, icons","USB ports only","real-time validation only","user memory"], "labels, arrows, icons",
+      "Those are the examples in the handout."),
+  mcq("If users can’t tell what to click, the missing principle is:", ["Signifiers","Knowledge in the head","Physical constraint","Error prevention"], "Signifiers",
+      "No clear visual clue = weak signifiers."),
+
+  // Feedback
+  mcq("Feedback is:", ["System response after action","What actions are possible","A visual clue that signals action","A type of constraint"], "System response after action",
+      "The handout defines it this way."),
+  mcq("Good feedback should be:", ["Immediate and clear","Delayed and vague","Hidden","Only in settings"], "Immediate and clear",
+      "Exactly as written in the handout."),
+  mcq("If a user taps and nothing seems to happen, the design lacks:", ["Feedback","Affordance","Cultural constraint","Knowledge in the head"], "Feedback",
+      "No response after action causes repeated taps."),
+  mcq("Feedback is received through:", ["input","guessing","pure memory","cultural habits"], "input",
+      "The handout says feedback is received through input."),
+
+  // Mapping
+  mcq("Mapping is:", ["Relationship between control and thinking","System response after action","Visual clue that signals action","Limits actions to prevent errors"], "Relationship between control and thinking",
+      "This is the phrase used in the handout."),
+  mcq("Natural layout tends to:", ["reduce thinking","force the user to think","remove signifiers","increase recall"], "reduce thinking",
+      "Handout: natural layout reduce thinking."),
+  mcq("Arbitrary mapping means:", ["Design forces the user to think","Naturally guides user’s eyes","Limits actions to prevent errors","Shows visible info"], "Design forces the user to think",
+      "Handout: arbitrary mapping forces thinking."),
+  mcq("Natural mapping means:", ["Naturally guides user’s eyes","Design forces the user to think","Relies on user memory","Blocks dangerous actions"], "Naturally guides user’s eyes",
+      "Handout: naturally guides user’s eyes."),
+  mcq("A control that matches what users expect demonstrates:", ["Mapping","Signifiers","Feedback","Knowledge in the head"], "Mapping",
+      "Mapping is about control-to-effect relationship."),
+
+  // Constraints
+  mcq("Constraints are:", ["Limits actions to prevent errors","System response after action","Visual clues that signal action","What actions are possible"], "Limits actions to prevent errors",
+      "That’s the handout definition."),
+  mcq("Constraints also:", ["guide correct behavior","remove all options","hide feedback","increase cognitive load"], "guide correct behavior",
+      "Explicitly stated."),
+  mcq("A physical constraint example is:", ["USB ports","Colour cues","Ordering more than stock","Pen tool options only"], "USB ports",
+      "Handout: physical (e.g. USB ports)."),
+  mcq("A logical constraint example is:", ["Ordering more than available stocks","USB port shape","Blue vs grey buttons","Pen tool shows only pen options"], "Ordering more than available stocks",
+      "Handout gives this example."),
+  mcq("A cultural constraint example is:", ["blue vs greyed out buttons","USB ports","ordering more than stock","pen tool shows options"], "blue vs greyed out buttons",
+      "Handout: cultural = colour cues."),
+  mcq("A semantic constraint example is:", ["Selecting pen tool shows only pen options","USB port shape","stock limits","greyed out button"], "Selecting pen tool shows only pen options",
+      "Handout: semantic = selective function."),
+  mcq("Which is NOT a listed constraint type in the handout?", ["Emotional","Physical","Logical","Cultural"], "Emotional",
+      "The handout lists physical, logical, cultural, semantic."),
+  mcq("When ‘Delete’ is disabled until something is selected, that is mainly:", ["Constraint","Feedback","Affordance","Natural mapping"], "Constraint",
+      "It limits actions until valid."),
+
+  // Error prevention
+  mcq("Error prevention assumes:", ["Errors are predictable","Errors are random","Errors are always user fault","Errors can’t be designed for"], "Errors are predictable",
+      "Handout: errors are predictable."),
+  mcq("Error prevention means design should:", ["block dangerous actions","hide all controls","remove feedback","force recall"], "block dangerous actions",
+      "Handout: block dangerous actions."),
+  mcq("The ‘Confirmation’ step is an example of:", ["Error prevention","Affordance","Signifiers","Knowledge in the head"], "Error prevention",
+      "Listed under error prevention."),
+  mcq("Smart defaults are used for:", ["Error prevention","Mapping","Signifiers","Affordance"], "Error prevention",
+      "Handout lists smart defaults under error prevention."),
+  mcq("Real-time validation is used for:", ["Error prevention","Cultural constraints","Affordance","Natural mapping"], "Error prevention",
+      "Handout lists real-time validation under error prevention."),
+
+  // Knowledge in the world vs head
+  mcq("Knowledge in the World means:", ["Information is visible in interface","Relies on user memory","Design forces the user to think","Limits actions"], "Information is visible in interface",
+      "Handout: information is visible in interface."),
+  mcq("Knowledge in the World supports:", ["Recognition","Recall","Arbitrary mapping","Cultural constraints"], "Recognition",
+      "Handout labels it (Recognition)."),
+  mcq("Knowledge in the World reduces:", ["memory load","feedback","signifiers","affordance"], "memory load",
+      "Handout: reduces memory load."),
+  mcq("Knowledge in the Head means:", ["Relies on user memory","Information is visible in interface","Blocks dangerous actions","Guides correct behaviour"], "Relies on user memory",
+      "Handout: relies on user memory."),
+  mcq("Knowledge in the Head supports:", ["Recall","Recognition","Constraints","Feedback"], "Recall",
+      "Handout labels it (Recall)."),
+  mcq("Knowledge in the Head should be:", ["minimised","increased","relied on heavily","used instead of signifiers"], "minimised",
+      "Handout: should be minimised."),
+  mcq("Which design choice best supports knowledge in the world?", ["Visible labels on controls","Hidden gestures only","No feedback","Arbitrary mapping"], "Visible labels on controls",
+      "Visible info reduces memory use."),
+
+  // Applied “scenario -> principle” (still Don Norman only)
+  mcq("A ‘Are you sure you want to log out?’ prompt is best described as:", ["Constraint / Error prevention","Affordance","Signifier only","Natural mapping"], "Constraint / Error prevention",
+      "It blocks accidental destructive action."),
+  mcq("A greyed-out button until you fill a form field is best described as:", ["Cultural constraint","Affordance","Feedback only","Knowledge in the head"], "Cultural constraint",
+      "Handout uses colour cues (blue vs greyed out)."),
+  mcq("A tool panel that changes options when you select the pen tool shows:", ["Semantic constraint","Logical constraint","Feedback","Affordance"], "Semantic constraint",
+      "Selective function: shows only relevant options."),
+  mcq("If a layout forces the user to think hard about which knob controls what, that is:", ["Arbitrary mapping","Natural mapping","Feedback","Signifier"], "Arbitrary mapping",
+      "Arbitrary mapping forces thinking."),
+  mcq("If the layout naturally guides the user’s eyes to match controls and effects, that is:", ["Natural mapping","Arbitrary mapping","Cultural constraint","Knowledge in the head"], "Natural mapping",
+      "Natural mapping guides the user’s eyes."),
+  mcq("If users must memorise steps because nothing is labelled, that relies on:", ["Knowledge in the head","Knowledge in the world","Smart defaults","Semantic constraint"], "Knowledge in the head",
+      "Memory reliance = knowledge in the head."),
+  mcq("If the system immediately shows ‘Saved’ after you click save, that is:", ["Feedback","Affordance","Constraint","Knowledge in the head"], "Feedback",
+      "Response after action, immediate and clear."),
+  mcq("If an interface makes possible actions obvious, that is:", ["Affordance","Error prevention","Cultural constraint","Knowledge in the head"], "Affordance",
+      "Shows what can be done."),
+  mcq("If arrows/icons point where to click, that is:", ["Signifiers","Affordance","Feedback","Constraints"], "Signifiers",
+      "Visual clues signalling action."),
+
+  // Fill to 80 pts with more Don Norman-only items (definitions, contrasts)
+  mcq("Which pair is correct?", ["Affordance = possible actions; Signifiers = visual clues","Affordance = feedback; Signifiers = constraints","Affordance = recall; Signifiers = recognition","Affordance = smart defaults; Signifiers = mapping"], "Affordance = possible actions; Signifiers = visual clues",
+      "Handout definitions."),
+  mcq("Which pair is correct?", ["Feedback = response after action; Constraints = limits actions","Feedback = limits actions; Constraints = response after action","Feedback = possible actions; Constraints = icons","Feedback = recognition; Constraints = recall"], "Feedback = response after action; Constraints = limits actions",
+      "Handout definitions."),
+  mcq("Which is closest to ‘reduce errors’ (Norman’s focus)?", ["Constraints + error prevention","Arbitrary mapping","Knowledge in the head","No feedback"], "Constraints + error prevention",
+      "Both aim to reduce mistakes."),
+  mcq("Which is NOT listed under error prevention in the handout?", ["Real-time validation","Confirmation step","Smart defaults","Similarity"], "Similarity",
+      "Similarity is not part of this Norman handout."),
+  mcq("A design that relies on visible interface information is emphasising:", ["Knowledge in the world","Knowledge in the head","Arbitrary mapping","Cultural constraint"], "Knowledge in the world",
+      "Visible info = recognition."),
+  mcq("A design that relies on user memory is emphasising:", ["Knowledge in the head","Knowledge in the world","Semantic constraint","Smart defaults"], "Knowledge in the head",
+      "Memory reliance = recall."),
+  mcq("Which is a constraint type based on meaning/context of the tool?", ["Semantic constraint","Physical constraint","Cultural constraint","Logical constraint"], "Semantic constraint",
+      "Semantic = selective function tied to meaning."),
+  mcq("Which is a constraint type based on real-world limits like shape/fit?", ["Physical constraint","Semantic constraint","Cultural constraint","Logical constraint"], "Physical constraint",
+      "Physical = USB port example."),
+  mcq("Which is a constraint type based on rules like stock limits?", ["Logical constraint","Physical constraint","Semantic constraint","Affordance"], "Logical constraint",
+      "Logical = ordering more than available stock."),
+  mcq("Which is a constraint type based on learned conventions like colours?", ["Cultural constraint","Logical constraint","Physical constraint","Mapping"], "Cultural constraint",
+      "Cultural = colour cues such as greyed out buttons."),
+
+  // Dropdown groups (multiple questions on same page; each line = 1 pt)
+  group("Dropdown drill: Core definitions (4 pts)", [
+    dd("What actions are possible", ["Feedback","Affordance","Constraints","Mapping"], "Affordance", "Affordance = possibility."),
+    dd("Visual clues that signal action", ["Signifiers","Feedback","Mapping","Knowledge in the head"], "Signifiers", "Labels, arrows, icons."),
+    dd("System response after action", ["Feedback","Signifiers","Constraints","Affordance"], "Feedback", "Immediate and clear."),
+    dd("Relationship between control and thinking", ["Mapping","Error prevention","Affordance","Signifiers"], "Mapping", "Control-to-effect relationship.")
+  ]),
+  group("Dropdown drill: Mapping types (2 pts)", [
+    dd("Design forces the user to think", ["Arbitrary mapping","Natural mapping","Feedback","Cultural constraint"], "Arbitrary mapping", "Arbitrary = makes you think."),
+    dd("Naturally guides user’s eyes", ["Natural mapping","Arbitrary mapping","Affordance","Knowledge in the head"], "Natural mapping", "Natural = guides eyes.")
+  ]),
+  group("Dropdown drill: Constraints (4 pts)", [
+    dd("USB ports", ["Physical","Logical","Cultural","Semantic"], "Physical", "Shape/fit constraint."),
+    dd("Ordering more than available stocks", ["Logical","Physical","Semantic","Cultural"], "Logical", "Rule-based limit."),
+    dd("Blue vs greyed out buttons", ["Cultural","Semantic","Physical","Logical"], "Cultural", "Colour cue convention."),
+    dd("Pen tool shows only pen options", ["Semantic","Cultural","Physical","Logical"], "Semantic", "Selective function.")
+  ]),
+  group("Dropdown drill: Error prevention (3 pts)", [
+    dd("Errors are ____", ["predictable","random","impossible","always user fault"], "predictable", "Handout: predictable."),
+    dd("Design should ____ dangerous actions", ["block","encourage","hide","delay"], "block", "Handout: block dangerous actions."),
+    dd("Listed error-prevention techniques", ["Confirmation, smart defaults, real-time validation","Only mapping","Only feedback","Only signifiers"], "Confirmation, smart defaults, real-time validation",
+       "Exactly what’s listed under error prevention.")
+  ]),
+  group("Dropdown drill: Knowledge (4 pts)", [
+    dd("Information is visible in interface", ["Knowledge in the world","Knowledge in the head","Mapping","Signifiers"], "Knowledge in the world",
+       "Knowledge in the world = visible info."),
+    dd("Reduces memory load", ["Knowledge in the world","Knowledge in the head","Arbitrary mapping","Constraints"], "Knowledge in the world",
+       "Visible info reduces memory load."),
+    dd("Relies on user memory", ["Knowledge in the head","Knowledge in the world","Feedback","Affordance"], "Knowledge in the head",
+       "Knowledge in the head = memory reliance."),
+    dd("Should be minimised", ["Knowledge in the head","Knowledge in the world","Signifiers","Mapping"], "Knowledge in the head",
+       "Handout: should be minimised.")
+  ])
+];
+
+/* Ensure we can always build an 80-point quiz even if groups shuffle oddly.
+   If we fall short, we duplicate MCQs (still Don Norman only) but keep shuffling. */
+function cloneAndShuffleBank(){
+  const cloned = BANK.map(q=>{
+    if(q.type==="mcq"){
+      return {...q, options: shuffle(q.options)};
+    }
+    if(q.type==="group"){
+      return {...q, items: q.items.map(it=>({...it, options: shuffle(it.options)}))};
+    }
+    return q;
+  });
+  return shuffle(cloned);
+}
+
+function buildQuizByPoints(points){
+  let pool = cloneAndShuffleBank();
+  const chosen = [];
+  let pts = 0;
+
+  // 1) pick items that fit
+  while(pts < points){
+    let pickedIndex = -1;
+    for(let k=0;k<pool.length;k++){
+      if(pts + pool[k].pts <= points){
+        pickedIndex = k; break;
+      }
+    }
+    if(pickedIndex === -1) break;
+    const picked = pool.splice(pickedIndex,1)[0];
+    chosen.push(picked);
+    pts += picked.pts;
+  }
+
+  // 2) if short, duplicate random MCQs (still within Norman content)
+  if(pts < points){
+    const mcqs = BANK.filter(x=>x.type==="mcq");
+    while(pts < points){
+      const base = mcqs[Math.floor(Math.random()*mcqs.length)];
+      chosen.push({...base, options: shuffle(base.options)});
+      pts += 1;
+    }
+  }
+
+  return chosen;
+}
+
+/* ---------- STATE ---------- */
+let quiz = [];
+let targetPts = 80;
+let index = 0;
+let donePoints = 0;
+let score = 0;
+let instant = true;
+const answerState = new Map(); // key -> {chosen, correct, revealed}
+
+/* ---------- DOM ---------- */
+const stage = document.getElementById("stage");
+const progressBar = document.getElementById("progressBar");
+const donePtsEl = document.getElementById("donePts");
+const totalPtsEl = document.getElementById("totalPts");
+const liveScoreEl = document.getElementById("liveScore");
+const pillMeta = document.getElementById("pillMeta");
+
+document.getElementById("startBtn").addEventListener("click", start);
+document.getElementById("resetBtn").addEventListener("click", resetAll);
+document.getElementById("backBtn").addEventListener("click", goBack);
+document.getElementById("nextBtn").addEventListener("click", goNext);
+document.getElementById("jumpBtn").addEventListener("click", jumpTo);
+
+function cardPointKeys(i){
+  const q = quiz[i];
+  if(!q) return [];
+  if(q.type === "mcq") return [`q-${i}`];
+  if(q.type === "group") return q.items.map((_,j)=>`q-${i}-g-${j}`);
+  return [];
+}
+function ensureAnsweredCard(i){
+  const keys = cardPointKeys(i);
+  for(const k of keys){
+    const st = answerState.get(k);
+    if(!st || st.chosen == null) return false;
+  }
+  return true;
+}
+function recomputeTotals(){
+  donePoints = 0; score = 0;
+  for(const st of answerState.values()){
+    if(st.chosen != null){
+      donePoints += 1;
+      if(st.correct) score += 1;
+    }
+  }
+}
+function updateProgress(){
+  recomputeTotals();
+  donePtsEl.textContent = String(donePoints);
+  liveScoreEl.textContent = String(score);
+  const pct = targetPts ? Math.min(100, (donePoints/targetPts)*100) : 0;
+  progressBar.style.width = pct.toFixed(1) + "%";
+}
+
+function start(){
+  targetPts = Number(document.getElementById("targetPts").value);
+  instant = document.getElementById("instant").value === "yes";
+
+  quiz = buildQuizByPoints(targetPts);
+  index = 0;
+  donePoints = 0;
+  score = 0;
+  answerState.clear();
+
+  totalPtsEl.textContent = String(targetPts);
+  pillMeta.textContent = `Running • ${quiz.length} cards`;
+
+  render(true);
+  updateProgress();
+}
+
+function resetAll(){ location.reload(); }
+
+function goBack(){
+  if(!quiz.length) return;
+  if(index > 0){ index--; render(true); }
+}
+
+function goNext(){
+  if(!quiz.length) return;
+  if(!ensureAnsweredCard(index)){
+    const pulse = document.querySelector(".pulseMsg");
+    if(pulse){
+      pulse.textContent = "Answer this item first.";
+      pulse.style.opacity = "1";
+      pulse.style.transform = "translateY(0)";
+      setTimeout(()=>{ pulse.style.opacity="0"; pulse.style.transform="translateY(-2px)"; }, 900);
+    }
+    return;
+  }
+  if(index < quiz.length-1){
+    index++;
+    render(true);
+  }else{
+    renderScore();
+  }
+}
+
+function jumpTo(){
+  if(!quiz.length) return;
+  const val = prompt(`Jump to card number (1 to ${quiz.length})`);
+  if(!val) return;
+  const n = Number(val);
+  if(!Number.isFinite(n) || n<1 || n>quiz.length) return;
+  index = n-1;
+  render(true);
+}
+
+/* ---------- RENDER ---------- */
+function render(animated=false){
+  const q = quiz[index];
+  if(!q) return;
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  if(animated) panel.style.animation = "enter .22s ease both";
+
+  panel.innerHTML = `
+    <div class="qHead">
+      <div class="qNum">Card ${index+1} of ${quiz.length} • <span style="color:var(--muted)">${q.pts} pt${q.pts>1?"s":""}</span></div>
+      <div class="tag">${q.tag}</div>
+    </div>
+    <div class="pulseMsg"></div>
+  `;
+
+  if(q.type === "mcq"){
+    const key = `q-${index}`;
+    const st = answerState.get(key) || {chosen:null, correct:false, revealed:false};
+
+    const qText = document.createElement("div");
+    qText.className = "qText";
+    qText.textContent = q.prompt;
+    panel.appendChild(qText);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+
+    q.options.forEach(opt=>{
+      const b = document.createElement("button");
+      b.className = "optBtn";
+      b.type = "button";
+      b.textContent = opt;
+
+      if(st.chosen === opt) b.classList.add("selected");
+
+      // Colour if revealed
+      const revealed = instant || st.revealed;
+      if(st.chosen != null && revealed){
+        if(opt === q.answer) b.classList.add("correct");
+        if(st.chosen === opt && opt !== q.answer) b.classList.add("wrong");
+      }
+
+      b.addEventListener("click", ()=>{
+        const chosen = opt;
+        const correct = chosen === q.answer;
+        answerState.set(key, {chosen, correct, revealed:true});
+        updateProgress();
+        if(correct) spawnConfetti(14);
+        render(true);
+        if(instant){
+          const det = panel.querySelector("details");
+          if(det) det.open = true;
+        }
+      });
+
+      opts.appendChild(b);
+    });
+
+    panel.appendChild(opts);
+
+    const controls = document.createElement("div");
+    controls.className = "row";
+    controls.style.marginTop = "12px";
+    controls.innerHTML = `<button type="button" id="revealBtn">Show correct answer</button>`;
+    panel.appendChild(controls);
+
+    const details = document.createElement("details");
+    details.innerHTML = `
+      <summary>Answer key for this item</summary>
+      <div class="answerBox">
+        Correct answer: <b>${escapeHtml(q.answer)}</b>
+        <div class="explain">${escapeHtml(q.explain || "")}</div>
+      </div>
+    `;
+    if(instant && st.chosen != null) details.open = true;
+    panel.appendChild(details);
+
+    controls.querySelector("#revealBtn").addEventListener("click", ()=>{
+      const cur = answerState.get(key) || {chosen:null, correct:false, revealed:false};
+      answerState.set(key, {...cur, revealed:true});
+      details.open = !details.open;
+      render(true);
+    });
+  }
+
+  if(q.type === "group"){
+    const title = document.createElement("div");
+    title.className = "qText";
+    title.textContent = q.title;
+    panel.appendChild(title);
+
+    const groupWrap = document.createElement("div");
+    groupWrap.className = "group";
+
+    q.items.forEach((it, j)=>{
+      const gKey = `q-${index}-g-${j}`;
+      const st = answerState.get(gKey) || {chosen:null, correct:false, revealed:false};
+      const revealed = instant || st.revealed;
+
+      const item = document.createElement("div");
+      item.className = "gItem";
+
+      const p = document.createElement("div");
+      p.className = "gPrompt";
+      p.textContent = `${j+1}) ${it.prompt}`;
+      item.appendChild(p);
+
+      const sel = document.createElement("select");
+      sel.className = "gSelect";
+      it.options.forEach(opt=>{
+        const o = document.createElement("option");
+        o.value = opt; o.textContent = opt;
+        sel.appendChild(o);
+      });
+      if(st.chosen != null) sel.value = st.chosen;
+
+      sel.addEventListener("change", ()=>{
+        const chosen = sel.value;
+        const correct = chosen === it.answer;
+        answerState.set(gKey, {chosen, correct, revealed:true});
+        updateProgress();
+        if(correct) spawnConfetti(8);
+        if(instant) render(true);
+      });
+
+      item.appendChild(sel);
+
+      const mark = document.createElement("div");
+      mark.className = "mark";
+      if(st.chosen != null && revealed){
+        if(st.correct){
+          mark.classList.add("good");
+          mark.textContent = "Correct ✓";
+        }else{
+          mark.classList.add("bad");
+          mark.textContent = `Wrong ✗  (Correct: ${it.answer})`;
+        }
+      }else{
+        mark.style.color = "var(--muted)";
+        mark.textContent = "Choose an answer.";
+      }
+      item.appendChild(mark);
+
+      const det = document.createElement("details");
+      det.innerHTML = `
+        <summary>Show correct answer</summary>
+        <div class="answerBox">
+          Correct answer: <b>${escapeHtml(it.answer)}</b>
+          <div class="explain">${escapeHtml(it.explain || "")}</div>
+        </div>
+      `;
+      if(instant && st.chosen != null) det.open = true;
+      item.appendChild(det);
+
+      groupWrap.appendChild(item);
+    });
+
+    panel.appendChild(groupWrap);
+
+    const controls = document.createElement("div");
+    controls.className = "row";
+    controls.style.marginTop = "12px";
+    controls.innerHTML = `<button type="button" id="revealAll">Reveal all answers</button>`;
+    panel.appendChild(controls);
+
+    controls.querySelector("#revealAll").addEventListener("click", ()=>{
+      q.items.forEach((_, j)=>{
+        const gKey = `q-${index}-g-${j}`;
+        const cur = answerState.get(gKey) || {chosen:null, correct:false, revealed:false};
+        answerState.set(gKey, {...cur, revealed:true});
+      });
+      render(true);
+    });
+  }
+
+  stage.innerHTML = "";
+  stage.appendChild(panel);
+}
+
+function renderScore(){
+  updateProgress();
+  const pct = targetPts ? Math.round((score/targetPts)*100) : 0;
+
+  stage.innerHTML = `
+    <div class="panel">
+      <div class="qHead">
+        <div class="qNum">Finished</div>
+        <div class="tag">Results</div>
+      </div>
+      <div class="scoreBig">Score: ${score} / ${targetPts} (${pct}%)</div>
+      <div class="scoreSub">Press <b>Back</b> to review any item and open “Answer key for this item”.</div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" type="button" onclick="spawnConfetti(120)">Celebrate</button>
+        <button class="danger" type="button" onclick="location.reload()">Reset</button>
+      </div>
+    </div>
+  `;
+  spawnConfetti(Math.min(140, 60 + score));
+}
+
+/* ---------- confetti ---------- */
+function spawnConfetti(amount=60){
+  const host = document.getElementById("confetti");
+  const w = window.innerWidth;
+  const count = Math.max(10, amount|0);
+  for(let i=0;i<count;i++){
+    const p = document.createElement("div");
+    p.className = "piece";
+    p.style.left = Math.floor(Math.random()*w) + "px";
+    p.style.top = "-20px";
+    p.style.animationDuration = (900 + Math.floor(Math.random()*350)) + "ms";
+    host.appendChild(p);
+    setTimeout(()=>p.remove(), 1400);
+  }
+}
+</script>
+</body>
+</html>
